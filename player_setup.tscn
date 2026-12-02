@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://u3ooyfbf65p7"]
+
+[node name="PlayerSetup" type="Control" unique_id=816850891]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=1579390517]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HOW MANY PLAYERS?
+"
+
+[node name="Button" type="Button" parent="." unique_id=1756592113]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 49.0
+offset_right = 132.0
+offset_bottom = 80.0
+text = "4 PLAYERS"
+
+[node name="Button2" type="Button" parent="." unique_id=136875423]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 89.0
+offset_right = 129.0
+offset_bottom = 120.0
+text = "5 PLAYERS"
+
+[node name="Button3" type="Button" parent="." unique_id=1406490158]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 132.0
+offset_right = 128.0
+offset_bottom = 163.0
+text = "6 PLAYERS"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

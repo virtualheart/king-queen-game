@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://blk5lvc2bk5y3"]
+
+[ext_resource type="Script" uid="uid://j2wtl36d3hgx" path="res://role_reveal.gd" id="1_2thsb"]
+
+[node name="RoleReveal" type="Control" unique_id=774755568]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -7.0
+offset_right = -10.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2thsb")
+
+[node name="Label" type="Label" parent="." unique_id=526410292]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 6.0
+offset_right = 112.0
+offset_bottom = 29.0
+text = "PLAYER 1"
+
+[node name="RoleLabel" type="Label" parent="." unique_id=978763014]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 35.0
+offset_right = 164.0
+offset_bottom = 58.0
+text = "Your role is hidden"
+
+[node name="Button" type="Button" parent="." unique_id=2135913652]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 61.0
+offset_right = 154.0
+offset_bottom = 92.0
+text = "SHOW MY ROLE"
+
+[node name="HideButton" type="Button" parent="." unique_id=686192463]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 100.0
+offset_right = 109.0
+offset_bottom = 131.0
+text = "Hide"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="HideButton" to="." method="_on_hide_button_pressed"]

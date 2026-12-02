@@ -1,0 +1,501 @@
+[gd_scene load_steps=4 format=3 uid="uid://bf7ip015rktr5"]
+
+[ext_resource type="Script" path="res://game.gd" id="1_game"]
+[ext_resource type="Script" path="res://ui/table_background.gd" id="2_bg"]
+[ext_resource type="PackedScene" path="res://ui/table_3d.tscn" id="3_table3d"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+
+[node name="Table3D" parent="." instance=ExtResource("3_table3d")]
+
+[node name="Background" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.22)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_bg")
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 22
+
+[node name="Page" type="VBoxContainer" parent="PageMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="PageMargin/Page"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="RoundChip" type="PanelContainer" parent="PageMargin/Page/Header"]
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+theme_type_variation = &"ChipPanel"
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Page/Header/RoundChip"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="PageMargin/Page/Header/RoundChip/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 11
+text = "ROUND"
+horizontal_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="PageMargin/Page/Header/RoundChip/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_font_sizes/font_size = 28
+text = "1"
+horizontal_alignment = 1
+
+[node name="TitleBlock" type="VBoxContainer" parent="PageMargin/Page/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="GameTitle" type="Label" parent="PageMargin/Page/Header/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_constants/outline_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.35)
+theme_override_font_sizes/font_size = 30
+text = "KING QUEEN"
+horizontal_alignment = 1
+
+[node name="GameSubtitle" type="Label" parent="PageMargin/Page/Header/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 13
+text = "Hidden roles, one accusation per round. First to 500 points wins."
+horizontal_alignment = 1
+
+[node name="ScoreChip" type="PanelContainer" parent="PageMargin/Page/Header"]
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+theme_type_variation = &"ChipPanel"
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Page/Header/ScoreChip"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="PageMargin/Page/Header/ScoreChip/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 11
+text = "YOUR SCORE"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="PageMargin/Page/Header/ScoreChip/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_font_sizes/font_size = 28
+text = "0"
+horizontal_alignment = 1
+
+[node name="MusicButton" type="Button" parent="PageMargin/Page/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"EmojiButton"
+text = "🔊"
+tooltip_text = "Music on/off (M)"
+focus_mode = 0
+
+[node name="HomeButton" type="Button" parent="PageMargin/Page/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"EmojiButton"
+text = "🏠"
+tooltip_text = "Leave game and return to the menu"
+focus_mode = 0
+
+[node name="HeaderSep" type="HSeparator" parent="PageMargin/Page"]
+layout_mode = 2
+
+[node name="Body" type="HBoxContainer" parent="PageMargin/Page"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="LeftColumn" type="VBoxContainer" parent="PageMargin/Page/Body"]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RolePanel" type="PanelContainer" parent="PageMargin/Page/Body/LeftColumn"]
+custom_minimum_size = Vector2(0, 214)
+layout_mode = 2
+theme_type_variation = &"SidePanel"
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Page/Body/LeftColumn/RolePanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RoleEmoji" type="Label" parent="PageMargin/Page/Body/LeftColumn/RolePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EmojiLabel"
+theme_override_font_sizes/font_size = 34
+text = "🎭"
+
+[node name="RoleLabel" type="Label" parent="PageMargin/Page/Body/LeftColumn/RolePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 12
+text = "YOUR SECRET ROLE"
+
+[node name="RoleValueLabel" type="Label" parent="PageMargin/Page/Body/LeftColumn/RolePanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_constants/outline_size = 6
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.3)
+theme_override_font_sizes/font_size = 40
+text = "?"
+vertical_alignment = 1
+
+[node name="RoleHint" type="Label" parent="PageMargin/Page/Body/LeftColumn/RolePanel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 14
+text = "Choose a paper from the table to reveal the role it hides."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="PlayersPanel" type="PanelContainer" parent="PageMargin/Page/Body/LeftColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"SidePanel"
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Page/Body/LeftColumn/PlayersPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PlayersHeader" type="HBoxContainer" parent="PageMargin/Page/Body/LeftColumn/PlayersPanel/Content"]
+layout_mode = 2
+
+[node name="PlayersTitle" type="Label" parent="PageMargin/Page/Body/LeftColumn/PlayersPanel/Content/PlayersHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 12
+text = "AT THE TABLE"
+
+[node name="HeaderSpacer" type="Control" parent="PageMargin/Page/Body/LeftColumn/PlayersPanel/Content/PlayersHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerCountLabel" type="Label" parent="PageMargin/Page/Body/LeftColumn/PlayersPanel/Content/PlayersHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 11
+text = "0 / 6 PLAYERS"
+
+[node name="PlayersSep" type="HSeparator" parent="PageMargin/Page/Body/LeftColumn/PlayersPanel/Content"]
+layout_mode = 2
+
+[node name="PlayersLabel" type="RichTextLabel" parent="PageMargin/Page/Body/LeftColumn/PlayersPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[color=#8ea89e]Connecting to the table...[/color]"
+scroll_active = true
+autowrap_mode = 3
+
+[node name="TablePanel" type="PanelContainer" parent="PageMargin/Page/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"TablePanel"
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Page/Body/TablePanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PoliceTimer" type="VBoxContainer" parent="PageMargin/Page/Body/TablePanel/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TimerHeader" type="HBoxContainer" parent="PageMargin/Page/Body/TablePanel/Content/PoliceTimer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimerEmoji" type="Label" parent="PageMargin/Page/Body/TablePanel/Content/PoliceTimer/TimerHeader"]
+layout_mode = 2
+theme_type_variation = &"EmojiLabel"
+theme_override_font_sizes/font_size = 20
+text = "🕵️"
+vertical_alignment = 1
+
+[node name="TimerTitle" type="Label" parent="PageMargin/Page/Body/TablePanel/Content/PoliceTimer/TimerHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 12
+text = "FIND THE THIEF"
+vertical_alignment = 1
+
+[node name="TimerSpacer" type="Control" parent="PageMargin/Page/Body/TablePanel/Content/PoliceTimer/TimerHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerValue" type="Label" parent="PageMargin/Page/Body/TablePanel/Content/PoliceTimer/TimerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_font_sizes/font_size = 18
+text = "20s"
+vertical_alignment = 1
+
+[node name="TimerBar" type="ProgressBar" parent="PageMargin/Page/Body/TablePanel/Content/PoliceTimer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 20.0
+value = 20.0
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="PageMargin/Page/Body/TablePanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.92549, 0.862745, 1)
+theme_override_font_sizes/font_size = 19
+text = "Dealing the papers..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TableArea" type="Control" parent="PageMargin/Page/Body/TablePanel/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PaperContainer" type="Control" parent="PageMargin/Page/Body/TablePanel/Content/TableArea"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DropBar" type="HBoxContainer" parent="PageMargin/Page/Body/TablePanel/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ShuffleButton" type="Button" parent="PageMargin/Page/Body/TablePanel/Content/DropBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 54)
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "🔀  SHUFFLE"
+focus_mode = 0
+
+[node name="DropButton" type="Button" parent="PageMargin/Page/Body/TablePanel/Content/DropBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 54)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "🃏  DROP PAPER"
+focus_mode = 0
+
+[node name="HintLabel" type="Label" parent="PageMargin/Page/Body/TablePanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 13
+text = "Every paper hides a different role. First pick wins."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReactionBar" type="HBoxContainer" parent="PageMargin/Page/Body/TablePanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="ReactionToast" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 84.0
+offset_right = 150.0
+offset_bottom = 142.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"ChipPanel"
+
+[node name="Content" type="HBoxContainer" parent="ReactionToast"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ReactionEmoji" type="Label" parent="ReactionToast/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EmojiLabel"
+theme_override_font_sizes/font_size = 30
+text = "😂"
+vertical_alignment = 1
+
+[node name="ReactionName" type="Label" parent="ReactionToast/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.92549, 0.862745, 1)
+theme_override_font_sizes/font_size = 15
+text = "Maya reacted"
+vertical_alignment = 1
+
+[node name="ResultOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0117647, 0.0431373, 0.0352941, 0.84)
+
+[node name="Center" type="CenterContainer" parent="ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultPanel" type="PanelContainer" parent="ResultOverlay/Center"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_type_variation = &"SurfacePanel"
+
+[node name="Margin" type="MarginContainer" parent="ResultOverlay/Center/ResultPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="Content" type="VBoxContainer" parent="ResultOverlay/Center/ResultPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResultIcon" type="Label" parent="ResultOverlay/Center/ResultPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EmojiLabel"
+theme_override_font_sizes/font_size = 60
+text = "🎉"
+horizontal_alignment = 1
+
+[node name="ResultTitle" type="Label" parent="ResultOverlay/Center/ResultPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.372549, 0.74902, 0.509804, 1)
+theme_override_constants/outline_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.35)
+theme_override_font_sizes/font_size = 34
+text = "THIEF CAUGHT!"
+horizontal_alignment = 1
+
+[node name="ResultBody" type="RichTextLabel" parent="ResultOverlay/Center/ResultPanel/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="Standings" type="RichTextLabel" parent="ResultOverlay/Center/ResultPanel/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+theme_override_font_sizes/normal_font_size = 17
+theme_override_constants/line_separation = 4
+
+[node name="MatchBanner" type="Label" parent="ResultOverlay/Center/ResultPanel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_constants/outline_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.35)
+theme_override_font_sizes/font_size = 24
+text = "🏆  WINNER"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="ResultOverlay/Center/ResultPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "NEXT ROUND"
+
+[node name="WaitingLabel" type="Label" parent="ResultOverlay/Center/ResultPanel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 14
+text = "Waiting for the host to deal the next round..."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="ResultOverlay/Center/ResultPanel/Margin/Content/ContinueButton" to="." method="_on_continue_button_pressed"]

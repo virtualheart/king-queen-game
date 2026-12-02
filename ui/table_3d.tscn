@@ -1,0 +1,249 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://ui/table_3d.gd" id="1_table3d"]
+
+[sub_resource type="Environment" id="Environment_3d"]
+background_mode = 1
+background_color = Color(0.027451, 0.117647, 0.101961, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.227451, 0.4, 0.345098, 1)
+ambient_light_energy = 0.95
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_Felt"]
+albedo_color = Color(0.0509804, 0.227451, 0.192157, 1)
+roughness = 0.92
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_Gold"]
+albedo_color = Color(0.658824, 0.505882, 0.235294, 1)
+metallic = 1.0
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_Card"]
+albedo_color = Color(0.94902, 0.92549, 0.862745, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ink"]
+albedo_color = Color(0.08, 0.12, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="TableMesh"]
+top_radius = 4.4
+bottom_radius = 4.6
+height = 0.35
+radial_segments = 64
+rings = 2
+
+[sub_resource type="TorusMesh" id="RimMesh"]
+inner_radius = 4.22
+outer_radius = 4.52
+rings = 64
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="MedallionMesh"]
+top_radius = 1.15
+bottom_radius = 1.15
+height = 0.035
+radial_segments = 48
+rings = 1
+
+[sub_resource type="BoxMesh" id="CardMesh"]
+size = Vector3(0.95, 0.025, 1.35)
+
+[sub_resource type="BoxMesh" id="CardEdgeMesh"]
+size = Vector3(1.02, 0.02, 1.42)
+
+[sub_resource type="CylinderMesh" id="CoinMesh"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.06
+radial_segments = 24
+rings = 1
+
+[node name="Table3D" type="Node3D"]
+script = ExtResource("1_table3d")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3d")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -28, 0)
+light_color = Color(1, 0.929412, 0.8, 1)
+light_energy = 1.9
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.4, 1.6)
+light_color = Color(1, 0.83, 0.55, 1)
+light_energy = 6.5
+omni_range = 12.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 6.3, 7.2)
+rotation_degrees = Vector3(-41, 0, 0)
+fov = 52.0
+near = 0.1
+far = 40.0
+
+[node name="Table" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("TableMesh")
+material_override = SubResource("Mat_Felt")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.02, 0)
+mesh = SubResource("RimMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Medallion" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.0, 0)
+mesh = SubResource("MedallionMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Crown" type="Label3D" parent="."]
+position = Vector3(0, 0.035, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0026
+text = "♛"
+font_size = 230
+modulate = Color(0.94902, 0.843137, 0.541176, 1)
+outline_size = 0
+
+[node name="FloatingCards" type="Node3D" parent="."]
+
+[node name="Card1" type="MeshInstance3D" parent="FloatingCards"]
+position = Vector3(-4.4, 1.45, -1.9)
+rotation_degrees = Vector3(-68, 26, -12)
+mesh = SubResource("CardMesh")
+material_override = SubResource("Mat_Card")
+
+[node name="Edge" type="MeshInstance3D" parent="FloatingCards/Card1"]
+position = Vector3(0, -0.022, 0)
+mesh = SubResource("CardEdgeMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Suit" type="Label3D" parent="FloatingCards/Card1"]
+position = Vector3(0, 0.021, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.002
+text = "A♠"
+font_size = 120
+modulate = Color(0.101961, 0.137255, 0.117647, 1)
+
+[node name="Card2" type="MeshInstance3D" parent="FloatingCards"]
+position = Vector3(4.5, 1.7, -1.5)
+rotation_degrees = Vector3(-62, -24, 14)
+mesh = SubResource("CardMesh")
+material_override = SubResource("Mat_Card")
+
+[node name="Edge" type="MeshInstance3D" parent="FloatingCards/Card2"]
+position = Vector3(0, -0.022, 0)
+mesh = SubResource("CardEdgeMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Suit" type="Label3D" parent="FloatingCards/Card2"]
+position = Vector3(0, 0.021, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.002
+text = "K♥"
+font_size = 120
+modulate = Color(0.6, 0.15, 0.15, 1)
+
+[node name="Card3" type="MeshInstance3D" parent="FloatingCards"]
+position = Vector3(-2.3, 1.95, -3.3)
+rotation_degrees = Vector3(-67, 18, 6)
+mesh = SubResource("CardMesh")
+material_override = SubResource("Mat_Card")
+
+[node name="Edge" type="MeshInstance3D" parent="FloatingCards/Card3"]
+position = Vector3(0, -0.022, 0)
+mesh = SubResource("CardEdgeMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Suit" type="Label3D" parent="FloatingCards/Card3"]
+position = Vector3(0, 0.021, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.002
+text = "Q♦"
+font_size = 120
+modulate = Color(0.6, 0.15, 0.15, 1)
+
+[node name="Card4" type="MeshInstance3D" parent="FloatingCards"]
+position = Vector3(-3.4, 0.95, 2.0)
+rotation_degrees = Vector3(-76, 18, -8)
+mesh = SubResource("CardMesh")
+material_override = SubResource("Mat_Card")
+
+[node name="Edge" type="MeshInstance3D" parent="FloatingCards/Card4"]
+position = Vector3(0, -0.022, 0)
+mesh = SubResource("CardEdgeMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Suit" type="Label3D" parent="FloatingCards/Card4"]
+position = Vector3(0, 0.021, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.002
+text = "J♣"
+font_size = 120
+modulate = Color(0.101961, 0.137255, 0.117647, 1)
+
+[node name="Card5" type="MeshInstance3D" parent="FloatingCards"]
+position = Vector3(3.55, 1.05, 2.3)
+rotation_degrees = Vector3(-74, -18, 9)
+mesh = SubResource("CardMesh")
+material_override = SubResource("Mat_Card")
+
+[node name="Edge" type="MeshInstance3D" parent="FloatingCards/Card5"]
+position = Vector3(0, -0.022, 0)
+mesh = SubResource("CardEdgeMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Suit" type="Label3D" parent="FloatingCards/Card5"]
+position = Vector3(0, 0.021, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.002
+text = "10♠"
+font_size = 100
+modulate = Color(0.101961, 0.137255, 0.117647, 1)
+
+[node name="Coins" type="Node3D" parent="."]
+
+[node name="Coin1" type="MeshInstance3D" parent="Coins"]
+position = Vector3(2.9, 0.08, 1.8)
+mesh = SubResource("CoinMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Coin2" type="MeshInstance3D" parent="Coins"]
+position = Vector3(-3.1, 0.08, 1.4)
+mesh = SubResource("CoinMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Coin3" type="MeshInstance3D" parent="Coins"]
+position = Vector3(3.2, 0.08, -1.0)
+mesh = SubResource("CoinMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Coin4" type="MeshInstance3D" parent="Coins"]
+position = Vector3(-2.6, 0.08, -2.0)
+mesh = SubResource("CoinMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Coin5" type="MeshInstance3D" parent="Coins"]
+position = Vector3(1.8, 0.08, 2.8)
+mesh = SubResource("CoinMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Coin6" type="MeshInstance3D" parent="Coins"]
+position = Vector3(-1.6, 0.08, 3.0)
+mesh = SubResource("CoinMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Coin7" type="MeshInstance3D" parent="Coins"]
+position = Vector3(3.6, 0.08, 0.4)
+mesh = SubResource("CoinMesh")
+material_override = SubResource("Mat_Gold")
+
+[node name="Coin8" type="MeshInstance3D" parent="Coins"]
+position = Vector3(-3.6, 0.08, -0.2)
+mesh = SubResource("CoinMesh")
+material_override = SubResource("Mat_Gold")

@@ -1,0 +1,467 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsqq7es4y67q0"]
+
+[ext_resource type="Script" path="res://lobby.gd" id="1_lobby"]
+[ext_resource type="Script" path="res://ui/table_background.gd" id="2_bg"]
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_bg")
+
+[node name="PageMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 26
+
+[node name="Page" type="VBoxContainer" parent="PageMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TopBar" type="HBoxContainer" parent="PageMargin/Page"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Logo" type="Label" parent="PageMargin/Page/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.705882, 0.356863, 1)
+theme_override_font_sizes/font_size = 24
+text = "♛  KING QUEEN"
+
+[node name="TopSpacer" type="Control" parent="PageMargin/Page/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MusicButton" type="Button" parent="PageMargin/Page/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 40)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"EmojiButton"
+text = "🔊"
+tooltip_text = "Music on/off (M)"
+focus_mode = 0
+
+[node name="HelpButton" type="Button" parent="PageMargin/Page/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 40)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"EmojiButton"
+text = "❔"
+tooltip_text = "How to connect players"
+focus_mode = 0
+
+[node name="TopTag" type="Label" parent="PageMargin/Page/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 14
+text = "MULTIPLAYER  •  4–6 PLAYERS  •  ONE THIEF"
+
+[node name="Center" type="CenterContainer" parent="PageMargin/Page"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panels" type="HBoxContainer" parent="PageMargin/Page/Center"]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="MenuPanel" type="PanelContainer" parent="PageMargin/Page/Center/Panels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 430)
+layout_mode = 2
+theme_type_variation = &"SurfacePanel"
+
+[node name="Margin" type="MarginContainer" parent="PageMargin/Page/Center/Panels/MenuPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 2
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MenuTitle" type="Label" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_constants/outline_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.35)
+theme_override_font_sizes/font_size = 44
+text = "KING QUEEN"
+horizontal_alignment = 1
+
+[node name="MenuSubtitle" type="Label" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 16
+text = "A game of hidden roles and one clever thief."
+horizontal_alignment = 1
+
+[node name="Sep1" type="HSeparator" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 13
+text = "YOUR NAME"
+
+[node name="PlayerName" type="LineEdit" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "e.g. Alex"
+max_length = 18
+
+[node name="IpLabel" type="Label" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 13
+text = "HOST ADDRESS"
+
+[node name="IpAddress" type="LineEdit" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "e.g. 192.168.1.5"
+virtual_keyboard_type = 7
+
+[node name="NearbyRooms" type="OptionButton" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Rooms found on this Wi-Fi network"
+
+[node name="Buttons" type="HBoxContainer" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CreateRoomButton" type="Button" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "CREATE ROOM"
+
+[node name="JoinRoomButton" type="Button" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GhostButton"
+text = "JOIN ROOM"
+
+[node name="FindRoomsButton" type="Button" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GhostButton"
+text = "FIND ROOMS"
+
+[node name="ComputerPlayers" type="OptionButton" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "How many players sit at the offline table"
+item_count = 2
+popup/item_0/text = "OFFLINE TABLE — 4 PLAYERS (3 bots)"
+popup/item_0/id = 0
+popup/item_1/text = "OFFLINE TABLE — 6 PLAYERS (5 bots)"
+popup/item_1/id = 1
+
+[node name="PlayComputerButton" type="Button" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "🤖  PLAY VS COMPUTER"
+tooltip_text = "Offline game against computer players"
+
+[node name="Note" type="Label" parent="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 0.8)
+theme_override_font_sizes/font_size = 13
+text = "Everyone must ready up in the room. The host starts the game."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RoomPanel" type="PanelContainer" parent="PageMargin/Page/Center/Panels"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 430)
+layout_mode = 2
+theme_type_variation = &"SurfacePanel"
+
+[node name="Margin" type="MarginContainer" parent="PageMargin/Page/Center/Panels/RoomPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 2
+
+[node name="Content" type="VBoxContainer" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content"]
+layout_mode = 2
+
+[node name="RoomTitle" type="Label" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_font_sizes/font_size = 26
+text = "ROOM LOBBY"
+
+[node name="HeaderSpacer" type="Control" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CountChip" type="PanelContainer" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/Header"]
+layout_mode = 2
+theme_type_variation = &"ChipPanel"
+
+[node name="PlayerCountLabel" type="Label" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/Header/CountChip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 13
+text = "1 / 6 PLAYERS"
+vertical_alignment = 1
+
+[node name="Sep2" type="HSeparator" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content"]
+layout_mode = 2
+
+[node name="PlayerListLabel" type="Label" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94902, 0.92549, 0.862745, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_constants/line_spacing = 10
+text = "Waiting for players..."
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="TimerRow" type="VBoxContainer" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TimerHeader" type="HBoxContainer" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/TimerRow"]
+layout_mode = 2
+
+[node name="TimerCaption" type="Label" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/TimerRow/TimerHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 12
+text = "🕵️ FIND-THE-THIEF TIMER"
+
+[node name="TimerSpacer" type="Control" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/TimerRow/TimerHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerValueLabel" type="Label" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/TimerRow/TimerHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_font_sizes/font_size = 15
+text = "20s"
+
+[node name="TimerSlider" type="HSlider" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/TimerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+min_value = 15.0
+max_value = 25.0
+step = 1.0
+value = 20.0
+focus_mode = 0
+
+[node name="ShareRow" type="VBoxContainer" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ShareHeader" type="HBoxContainer" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/ShareRow"]
+layout_mode = 2
+
+[node name="ShareCaption" type="Label" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/ShareRow/ShareHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 12
+text = "📡 SHARE THIS ADDRESS"
+
+[node name="ShareSpacer" type="Control" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/ShareRow/ShareHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CopyAddressButton" type="Button" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/ShareRow/ShareHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 26)
+layout_mode = 2
+theme_type_variation = &"GhostButton"
+text = "COPY"
+focus_mode = 0
+
+[node name="ShareLabel" type="Label" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/ShareRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.603922, 0.894118, 0.737255, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_constants/line_spacing = 3
+text = "Detecting your address..."
+autowrap_mode = 3
+
+[node name="RoomButtons" type="HBoxContainer" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ReadyButton" type="Button" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/RoomButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "READY UP"
+
+[node name="BackButton" type="Button" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/RoomButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GhostButton"
+text = "LEAVE ROOM"
+
+[node name="PlayButton" type="Button" parent="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+theme_type_variation = &"PrimaryButton"
+text = "START GAME"
+
+[node name="Footer" type="HBoxContainer" parent="PageMargin/Page"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="PageMargin/Page/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 15
+text = "Host a table or join a friend on the network."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content/Buttons/CreateRoomButton" to="." method="_on_create_room_button_pressed"]
+[connection signal="pressed" from="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content/Buttons/JoinRoomButton" to="." method="_on_join_room_button_pressed"]
+[connection signal="pressed" from="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/RoomButtons/ReadyButton" to="." method="_on_ready_button_pressed"]
+[connection signal="pressed" from="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/RoomButtons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="PageMargin/Page/Center/Panels/RoomPanel/Margin/Content/PlayButton" to="." method="_on_play_button_pressed"]
+[node name="HelpOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dim" type="ColorRect" parent="HelpOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.68)
+
+[node name="Center" type="CenterContainer" parent="HelpOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HelpPanel" type="PanelContainer" parent="HelpOverlay/Center"]
+custom_minimum_size = Vector2(780, 500)
+layout_mode = 2
+theme_type_variation = &"SurfacePanel"
+
+[node name="Margin" type="MarginContainer" parent="HelpOverlay/Center/HelpPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="Content" type="VBoxContainer" parent="HelpOverlay/Center/HelpPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="HelpOverlay/Center/HelpPanel/Margin/Content"]
+layout_mode = 2
+
+[node name="HelpTitle" type="Label" parent="HelpOverlay/Center/HelpPanel/Margin/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.843137, 0.541176, 1)
+theme_override_font_sizes/font_size = 24
+text = "HOW TO CONNECT"
+
+[node name="HeaderSpacer" type="Control" parent="HelpOverlay/Center/HelpPanel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseHelpButton" type="Button" parent="HelpOverlay/Center/HelpPanel/Margin/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 36)
+layout_mode = 2
+theme_type_variation = &"EmojiButton"
+text = "×"
+focus_mode = 0
+
+[node name="Sep" type="HSeparator" parent="HelpOverlay/Center/HelpPanel/Margin/Content"]
+layout_mode = 2
+
+[node name="HelpText" type="RichTextLabel" parent="HelpOverlay/Center/HelpPanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.94902, 0.92549, 0.862745, 1)
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 16
+bbcode_enabled = true
+scroll_active = true
+
+[node name="HelpFooter" type="Label" parent="HelpOverlay/Center/HelpPanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.611765, 0.717647, 0.670588, 1)
+theme_override_font_sizes/font_size = 12
+text = "No account, no paid server: one player's phone is the host."
+horizontal_alignment = 1
+
+[connection signal="text_changed" from="PageMargin/Page/Center/Panels/MenuPanel/Margin/Content/PlayerName" to="." method="_on_player_name_text_changed"]
